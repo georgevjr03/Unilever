@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Varughese · CD Excellence Executive · Unilever Application</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --bg: #f4f6f9;
+    --accent: #003087;
+    --accent2: #001f5c;
+    --uni-blue: #003087;
+    --uni-red: #EE2737;
+    --uni-mid: #1a4a9c;
+    --uni-light: #C5D3EE;
+    --muted: #6b6560;
+    --rule: #d4cfc9;
+    --card: #e8edf3;
+    --code: #0a0a0a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--uni-blue);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 50px;
+    height: 52px;
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: #fff;
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--uni-red); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9ca3af;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #fff; }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 50px 70px;
+    position: relative;
+    overflow: hidden;
+    background: var(--uni-blue);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(238,39,55,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(238,39,55,0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.7;
+  }
+  .hero-ticker {
+    position: absolute;
+    top: 52px;
+    left: 0; right: 0;
+    background: var(--uni-red);
+    padding: 8px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .hero-ticker-inner {
+    display: inline-block;
+    animation: ticker 32s linear infinite;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: #fff;
+    text-transform: uppercase;
+  }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-kicker {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--uni-red);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    color: #fff;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero h1 em { font-style: normal; color: var(--uni-red); }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hero-meta .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.7);
+  }
+  .hero-meta .pill.live {
+    background: var(--uni-red);
+    border-color: var(--uni-red);
+    color: #fff;
+  }
+  .hero-meta .pill.uni {
+    background: rgba(238,39,55,0.18);
+    border-color: var(--uni-red);
+    color: #ffb3ba;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 28px;
+    right: 50px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .scroll-hint::before {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: rgba(238,39,55,0.5);
+  }
+
+  .section { padding: 80px 50px; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--uni-blue);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 40px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 16px;
+  }
+
+  .metrics {
+    background: var(--uni-blue);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background-color: #001560;
+  }
+  .metric-item {
+    background: var(--uni-blue);
+    padding: 32px 28px;
+    text-align: center;
+  }
+  .metric-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 2.8rem;
+    font-weight: 500;
+    color: var(--uni-red);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .metric-desc {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .jd-match {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: #001560;
+    margin-bottom: 40px;
+  }
+  .jd-pane {
+    background: var(--code);
+    padding: 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.9;
+    overflow-x: auto;
+  }
+  .jd-pane .pane-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #4b5563;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #1f2937;
+  }
+  .jd-pane .k { color: #7dd3fc; }
+  .jd-pane .s { color: #fde68a; }
+  .jd-pane .v { color: #c8f5a0; }
+  .jd-pane .c { color: #4b5563; }
+  .jd-pane .tick { color: #4ade80; }
+
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--bg);
+    margin-bottom: 0;
+  }
+  .cert-card {
+    background: var(--bg);
+    padding: 24px 20px;
+    transition: background 0.2s;
+  }
+  .cert-card:hover { background: var(--card); }
+  .cert-org {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--uni-blue);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .cert-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .cert-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+  .cert-badge {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    padding: 2px 8px;
+    background: var(--ink);
+    color: #4ade80;
+    border-radius: 2px;
+    letter-spacing: 0.08em;
+  }
+  .cert-badge.preferred { background: var(--uni-blue); color: #fff; }
+  .cert-badge.red { background: var(--uni-red); color: #fff; }
+
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: var(--rule);
+  }
+  .tl-item {
+    padding-left: 28px;
+    margin-bottom: 48px;
+    position: relative;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--uni-blue);
+  }
+  .tl-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--uni-blue);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .tl-role { font-size: 1.1rem; font-weight: 700; margin-bottom: 2px; }
+  .tl-co { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+  .tl-dept {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border: 1px solid rgba(0,48,135,0.35);
+    color: var(--uni-blue);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .tl-points { list-style: none; }
+  .tl-points li {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: 6px;
+    padding-left: 16px;
+    position: relative;
+    color: #3a3a3a;
+  }
+  .tl-points li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--uni-blue);
+    font-size: 0.8rem;
+  }
+  .tl-points li strong { color: var(--ink); }
+  .tl-win {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-left: 3px solid #4ade80;
+    background: rgba(74,222,128,0.06);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: #166534;
+    letter-spacing: 0.04em;
+  }
+
+  .skills-matrix {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+  .skill-group h3 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .stag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    padding: 4px 9px;
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    transition: all 0.15s;
+    cursor: default;
+  }
+  .stag:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .stag.hot { background: var(--uni-blue); border-color: var(--uni-blue); color: #fff; }
+  .stag.core { background: var(--uni-red); border-color: var(--uni-red); color: #fff; }
+  .stag.learn { background: #f0f4ff; border-color: var(--uni-blue); color: var(--uni-blue); }
+
+  .select-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: #001560;
+  }
+  .select-card {
+    background: var(--bg);
+    padding: 28px 24px;
+    transition: background 0.2s;
+  }
+  .select-card:hover { background: var(--card); }
+  .select-org {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--uni-blue);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .select-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+  .select-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+  .contact-section {
+    background: var(--uni-blue);
+    padding: 80px 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .contact-section h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #fff;
+    line-height: 1.1;
+  }
+  .contact-section h2 span { color: var(--uni-red); }
+  .contact-links { display: flex; flex-direction: column; gap: 14px; }
+  .c-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border: 1px solid #1a3a7c;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .c-link:hover { border-color: var(--uni-red); background: rgba(238,39,55,0.08); }
+  .c-link .c-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #4b5563;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .c-link .c-val { font-size: 0.88rem; color: #fff; font-weight: 600; }
+
+  footer {
+    background: var(--uni-blue);
+    border-top: 1px solid #1a3a7c;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: #4b5563;
+    letter-spacing: 0.06em;
+  }
+  footer p span { color: var(--uni-red); }
+
+  .learning-note {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-left: 3px solid var(--uni-red);
+    background: rgba(238,39,55,0.05);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: #7b0012;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 0 20px 50px; }
+    .section { padding: 60px 20px; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .jd-match { grid-template-columns: 1fr; }
+    .cert-grid { grid-template-columns: repeat(2, 1fr); }
+    .skills-matrix { grid-template-columns: 1fr; }
+    .select-grid { grid-template-columns: 1fr; }
+    .contact-section { grid-template-columns: 1fr; padding: 60px 20px; }
+    footer { padding: 20px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">George <span>Varughese</span></div>
+  <div class="nav-links">
+    <a href="#match">JD Match</a>
+    <a href="#experience">Experience</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#skills">Skills</a>
+    <a href="#selective">Programmes</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-ticker">
+    <div class="hero-ticker-inner">
+      Excel · Power BI · SQL · Sell-Out Reporting · Perfect Store · Distributor Data · Customer Master · JBP Packs · Stock Cover · Planogram Compliance · McKinsey Forward · Oxford ML School · HPAIR Harvard · MIT Startup Alumni · European Internship · Dubai UAE · Immediate Start &nbsp;&nbsp; Excel · Power BI · SQL · Sell-Out Reporting · Perfect Store · Distributor Data · Customer Master · JBP Packs · Stock Cover · Planogram Compliance · McKinsey Forward · Oxford ML School · HPAIR Harvard · MIT Startup Alumni · European Internship · Dubai UAE · Immediate Start &nbsp;&nbsp;
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-kicker">CD Excellence Executive · Unilever UAE · Customer Development Analytics</div>
+    <h1>George<br><em>Varughese</em><br>Data.<br>Execution.</h1>
+    <div class="hero-meta">
+      <span class="pill live">● Available Now</span>
+      <span class="pill uni">Unilever Applicant</span>
+      <span class="pill">Dubai, UAE</span>
+      <span class="pill">Residency Visa</span>
+      <span class="pill">AWS Certified</span>
+      <span class="pill">B.Tech CSE — IIIT</span>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- METRICS -->
+<div class="metrics">
+  <div class="metric-item">
+    <div class="metric-num">7×</div>
+    <div class="metric-desc">Data Error Reduction<br>Live Govt. System</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">500+</div>
+    <div class="metric-desc">Active Records Managed<br>Zero Downtime</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">3</div>
+    <div class="metric-desc">World-Competitive<br>Programme Selections</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num">2</div>
+    <div class="metric-desc">Live Government<br>Data Roles · UAE & KSA</div>
+  </div>
+</div>
+
+<!-- JD MATCH -->
+<section class="section" id="match">
+  <div class="section-label">Role Alignment</div>
+  <div class="section-title">Every Requirement,<br>Matched or Being Built</div>
+
+  <p style="font-size:0.92rem; color: var(--muted); max-width:680px; margin-bottom:32px; line-height:1.65;">
+    The Unilever CD Excellence Executive job description maps directly to active data management work across two simultaneous live roles in UAE and Saudi Arabia — plus MIT-startup internship experience and European company exposure. Perfect Store and planogram frameworks are areas of genuine interest and high learning agility.
+  </p>
+
+  <div class="jd-match">
+    <div class="jd-pane">
+      <div class="pane-label">Unilever — Job Description Requirements</div>
+<span class="c">// Key Responsibilities</span>
+{
+  <span class="k">"sell_out_reporting"</span>: <span class="s">"Manage weekly sell-out, stock,</span>
+<span class="s">    week cover, and stock ageing reports"</span>,
+
+  <span class="k">"data_validation"</span>: <span class="s">"Validate channel/customer master</span>
+<span class="s">    data and maintain data accuracy"</span>,
+
+  <span class="k">"perfect_store"</span>: <span class="s">"Consolidate Perfect Store and</span>
+<span class="s">    Visibility dashboards"</span>,
+
+  <span class="k">"jbp_support"</span>: <span class="s">"Support JBP data packs and</span>
+<span class="s">    customer-specific trackers"</span>,
+
+  <span class="k">"distributor_data"</span>: <span class="s">"Ensure distributor data</span>
+<span class="s">    submissions accuracy"</span>,
+
+  <span class="k">"insights"</span>: <span class="s">"Provide CD insights and</span>
+<span class="s">    ad-hoc data analysis"</span>,
+
+  <span class="k">"field_execution"</span>: <span class="s">"Support field execution</span>
+<span class="s">    reporting including activation</span>
+<span class="s">    and planogram compliance"</span>
+}
+    </div>
+    <div class="jd-pane">
+      <div class="pane-label">George Varughese — Evidence Mapping</div>
+<span class="c">// Active capabilities + High Learning Agility</span>
+{
+  <span class="k">"sell_out_reporting"</span>: <span class="tick">✓</span> <span class="v">REACH GROUP — LIVE</span>
+  <span class="c">  // Weekly KPI dashboard consolidation</span>
+  <span class="c">  // for govt. clients — accuracy-first</span>
+
+  <span class="k">"data_validation"</span>: <span class="tick">✓</span> <span class="v">EMDAD — PRODUCTION</span>
+  <span class="c">  // 15% → &lt;2% error rate as sole lead</span>
+  <span class="c">  // SQL, integrity checks, root-cause analysis</span>
+
+  <span class="k">"perfect_store"</span>: <span class="tick">◎</span> <span class="v">HIGH LEARNING AGILITY</span>
+  <span class="c">  // Conceptual: read into PS frameworks</span>
+  <span class="c">  // Dashboard consolidation: active skill</span>
+
+  <span class="k">"jbp_support"</span>: <span class="tick">✓</span> <span class="v">TRANSFERABLE — DIRECT</span>
+  <span class="c">  // Stakeholder data packs, client trackers</span>
+  <span class="c">  // Excel + SQL — built daily</span>
+
+  <span class="k">"distributor_data"</span>: <span class="tick">✓</span> <span class="v">BOTH ROLES — ACTIVE</span>
+  <span class="c">  // Data pipeline accuracy, error validation</span>
+  <span class="c">  // 500+ live records managed precisely</span>
+
+  <span class="k">"insights"</span>: <span class="tick">✓</span> <span class="v">McKINSEY FORWARD + DAILY</span>
+  <span class="c">  // Analytical problem-solving, ad-hoc outputs</span>
+  <span class="c">  // Structured insight delivery to stakeholders</span>
+
+  <span class="k">"field_execution"</span>: <span class="tick">◎</span> <span class="v">GENUINE INTEREST + GROWING</span>
+  <span class="c">  // Basic understanding of in-store execution</span>
+  <span class="c">  // Planogram / activation: learning focus</span>
+}
+<span class="c">// ✓ = Active daily  ◎ = Conceptual + High learning agility</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience" style="background: var(--card);">
+  <div class="section-label">Career Track</div>
+  <div class="section-title">Experience</div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-date">May 2025 – Present</div>
+      <div class="tl-role">Data & Systems Analyst — Customer Development Support</div>
+      <div class="tl-co">Reach Group · Dubai, UAE · Full-Time</div>
+      <div class="tl-dept">Data Reporting · Dashboard Management · Government-Sector Clients · UAE</div>
+      <ul class="tl-points">
+        <li><strong>Weekly reporting & dashboard consolidation</strong> — produce and maintain consolidated operational KPI dashboards tracking live performance metrics across multiple client accounts; apply accuracy validation before distribution to senior stakeholders — directly analogous to sell-out, stock cover, and Perfect Store dashboard management.</li>
+        <li><strong>Data pipeline management & accuracy</strong> — manage live data pipelines and API integrations for UAE government-sector clients; handle data ingestion, transformation, validation, and error correction across systems supporting 500+ active operational records.</li>
+        <li><strong>SQL database administration</strong> — administer production SQL databases supporting live operational workflows; apply schema integrity controls, data validation logic, and automated checks to ensure consistently high data accuracy.</li>
+        <li><strong>Stakeholder data delivery</strong> — liaise directly with government agency stakeholders to gather reporting requirements, troubleshoot data discrepancies, and deliver ad-hoc analytical outputs; translate complex data into clear insights for non-technical audiences.</li>
+        <li><strong>Process documentation & SOPs</strong> — produce data-flow diagrams, reporting templates, and handover materials ensuring all processes are repeatable, auditable, and transferable.</li>
+      </ul>
+      <div class="tl-win">OUTCOME: Live data reporting and dashboard management for multiple UAE government clients — consistently high accuracy, zero downtime, fully documented and repeatable processes</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Oct 2025 – Present</div>
+      <div class="tl-role">Data Systems Lead (Sole Technical Lead) — Government Data Integration</div>
+      <div class="tl-co">Emdad Human Resources Company (Outsourced) · Riyadh, KSA · Remote</div>
+      <div class="tl-dept">Data Quality Recovery · Live System Remediation · Government IT</div>
+      <ul class="tl-points">
+        <li><strong>Mission-critical data quality recovery</strong> — deployed as sole data lead on a live government system failure: 500+ active employee records, 15% data error rate, no documentation, no handover, active production dependency requiring immediate diagnosis and resolution.</li>
+        <li><strong>Root-cause analysis & pipeline rebuild</strong> — identified three distinct error categories in the data ingestion and transformation pipeline; rebuilt validation and processing logic from scratch within six weeks.</li>
+        <li><strong>7× data quality improvement, zero downtime</strong> — reduced error rate from 15% to under 2% while maintaining continuous live service throughout the entire remediation period.</li>
+        <li><strong>Comprehensive post-incident documentation</strong> — produced incident report, root-cause analysis, SOPs, data architecture notes, and handover materials enabling full client-team self-sufficiency.</li>
+        <li><strong>Remote cross-cultural delivery</strong> — coordinated with Saudi IT and HR operations teams, exercising professional discretion on sensitive government data configurations.</li>
+      </ul>
+      <div class="tl-win">OUTCOME: 7× data quality improvement as sole lead — live government data system fully recovered, zero service disruption; client fully self-sufficient post-handover</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Aug 2023 – Jun 2024</div>
+      <div class="tl-role">AI Systems Developer & Technical Support (Internship)</div>
+      <div class="tl-co">Maura · MIT-Founded AI Startup · San Francisco, USA (Remote Internship)</div>
+      <div class="tl-dept">US Engineering Culture · MIT Heritage · International Collaboration · European Counterparts (Sweden)</div>
+      <ul class="tl-points">
+        <li><strong>US-culture, MIT-standard engineering environment</strong> — built production AI data systems from first principles inside a US-headquartered, MIT-founded startup; full technical ownership from zero — operating to the documentation discipline, analytical rigour, and delivery standards of a US company operating at scale.</li>
+        <li><strong>Cross-cultural international delivery</strong> — coordinated with stakeholders across UAE, Sweden (European engineering counterparts), and the US — cross-timezone delivery, structured analytical problem-solving, and quality-first documentation standards applied consistently.</li>
+        <li><strong>Data integration & systematic fault-finding</strong> — maintained integrations between hardware sensors, cloud backends, and API endpoints; developed systematic root-cause analysis skills directly applicable to data accuracy and reporting work.</li>
+      </ul>
+      <div class="tl-win">OUTCOME: Production systems delivered inside US-culture MIT-heritage startup — cross-timezone delivery with European counterparts; full technical ownership from zero</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">2023</div>
+      <div class="tl-role">Technology & Engineering Intern</div>
+      <div class="tl-co">European Technology Partner (Germany-Heritage Organisation) · UAE</div>
+      <div class="tl-dept">European Engineering Standards · Digital Workflow · Process Documentation</div>
+      <ul class="tl-points">
+        <li><strong>European engineering standards exposure</strong> — hands-on experience with structured digital workflow development, process discipline, and enterprise-grade documentation in a multinational European technology environment; building the operational rigour and cross-cultural communication skills relevant to FMCG trade execution reporting.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section" id="certifications">
+  <div class="section-label">Qualifications</div>
+  <div class="section-title">Certifications —<br>All Active</div>
+  <p style="font-size:0.88rem; color: var(--muted); max-width:620px; margin-bottom:32px; line-height:1.65;">
+    Certifications spanning cloud infrastructure, AI, and software engineering — complementing advanced Excel, Power BI, and SQL capabilities relevant to Unilever's CD Excellence and Perfect Store reporting stack.
+  </p>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <span class="cert-org">Amazon Web Services</span>
+      <div class="cert-name">AWS Cloud Practitioner</div>
+      <div class="cert-desc">Cloud infrastructure, data services, and architecture fundamentals — foundational for understanding cloud-based data management and reporting platform delivery</div>
+      <span class="cert-badge preferred">Cloud · Active</span>
+    </div>
+    <div class="cert-card">
+      <span class="cert-org">Meta</span>
+      <div class="cert-name">Meta Developer Certification</div>
+      <div class="cert-desc">Professional-grade software engineering standards, API design, and development discipline — reflects the technical rigour applied to production data pipeline management</div>
+      <span class="cert-badge">Active</span>
+    </div>
+    <div class="cert-card">
+      <span class="cert-org">Google</span>
+      <div class="cert-name">IT Support Certificate</div>
+      <div class="cert-desc">End-to-end IT support fundamentals — reinforces systems and infrastructure understanding underpinning data reporting and analytics delivery</div>
+      <span class="cert-badge">Active</span>
+    </div>
+    <div class="cert-card">
+      <span class="cert-org">McKinsey & Company</span>
+      <div class="cert-name">Forward Programme</div>
+      <div class="cert-desc">Globally competitive selection for analytical problem-solving and operational excellence — reflects the structured, insight-driven thinking that CD Excellence reporting demands</div>
+      <span class="cert-badge red">Competitive · Global</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills" style="background: var(--card);">
+  <div class="section-label">Capabilities</div>
+  <div class="section-title">Skills Matrix</div>
+  <p style="font-size:0.78rem; color:var(--muted); margin-bottom:24px; font-family:'DM Mono',monospace;">
+    <span style="background:var(--uni-blue);color:#fff;padding:2px 8px;font-size:0.62rem;">■ ACTIVE DAILY</span>&nbsp;
+    <span style="background:var(--uni-red);color:#fff;padding:2px 8px;font-size:0.62rem;">■ CORE STRENGTH</span>&nbsp;
+    <span style="border:1px solid var(--uni-blue);color:var(--uni-blue);padding:2px 8px;font-size:0.62rem;">■ LEARNING / BUILDING</span>
+  </p>
+  <div class="skills-matrix">
+    <div class="skill-group">
+      <h3>Data & Reporting (CD Core)</h3>
+      <div class="skill-tags">
+        <span class="stag hot">Advanced Excel</span>
+        <span class="stag hot">Power Query</span>
+        <span class="stag hot">Pivot Tables</span>
+        <span class="stag hot">VLOOKUP / XLOOKUP</span>
+        <span class="stag core">Power BI</span>
+        <span class="stag core">Dashboard Consolidation</span>
+        <span class="stag hot">KPI Reporting</span>
+        <span class="stag hot">Data Validation</span>
+        <span class="stag learn">Perfect Store Dashboards</span>
+        <span class="stag learn">Sell-Out Reporting</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Data Management & SQL</h3>
+      <div class="skill-tags">
+        <span class="stag hot">SQL (MSSQL)</span>
+        <span class="stag hot">PostgreSQL</span>
+        <span class="stag hot">MySQL</span>
+        <span class="stag hot">Schema Integrity</span>
+        <span class="stag hot">Data Pipeline Management</span>
+        <span class="stag core">Large Dataset Handling</span>
+        <span class="stag core">Root-Cause Analysis</span>
+        <span class="stag hot">Data Accuracy Checks</span>
+        <span class="stag learn">Customer Master Validation</span>
+        <span class="stag learn">Distributor Data Management</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>CD / Trade Understanding</h3>
+      <div class="skill-tags">
+        <span class="stag learn">Perfect Store Framework</span>
+        <span class="stag learn">MT / GT Channel Basics</span>
+        <span class="stag learn">Planogram Compliance</span>
+        <span class="stag learn">In-Store Execution Reporting</span>
+        <span class="stag learn">JBP Data Packs</span>
+        <span class="stag learn">Activation Tracking</span>
+        <span class="stag hot">Stakeholder Reporting</span>
+        <span class="stag hot">Client-Specific Trackers</span>
+      </div>
+      <div class="learning-note">High Learning Agility — conceptual foundation strong; hands-on FMCG depth actively building</div>
+    </div>
+    <div class="skill-group">
+      <h3>Technical & Collaboration</h3>
+      <div class="skill-tags">
+        <span class="stag hot">Python (data scripting)</span>
+        <span class="stag hot">API Integration</span>
+        <span class="stag hot">JIRA / Ticketing</span>
+        <span class="stag hot">SOPs & Documentation</span>
+        <span class="stag core">Process Documentation</span>
+        <span class="stag core">Cross-Cultural Delivery</span>
+        <span class="stag hot">Google Workspace</span>
+        <span class="stag hot">Microsoft 365</span>
+        <span class="stag">Postman API Testing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SELECTIVE PROGRAMMES -->
+<section class="section" id="selective">
+  <div class="section-label">Global Selection · Growth Mindset</div>
+  <div class="section-title">Programmes &<br>Achievements</div>
+  <div class="select-grid">
+    <div class="select-card">
+      <span class="select-org">McKinsey &amp; Company</span>
+      <h3>Forward Programme 2025</h3>
+      <p>Selected from worldwide candidates on analytical capability and growth mindset — McKinsey's competitive leadership and structured problem-solving programme. Reflects the insight-driven, analytical approach that Unilever's CD Excellence and Perfect Store reporting work demands: structured thinking, decision frameworks, and operational rigour.</p>
+    </div>
+    <div class="select-card">
+      <span class="select-org">University of Oxford</span>
+      <h3>OxML Summer School 2025</h3>
+      <p>Accepted to Oxford's competitive Machine Learning Summer School from worldwide applicants — rigorous generative AI and ML programme. Informs how George thinks about data patterns, predictive insights, and analytical problem-solving — directly applicable to FMCG sell-out trends, stock cover analysis, and Perfect Store performance reporting.</p>
+    </div>
+    <div class="select-card">
+      <span class="select-org">Harvard University</span>
+      <h3>HPAIR Delegate 2025</h3>
+      <p>Selected as Harvard Project for Asian and International Relations delegate from thousands of global applicants — on leadership, academic merit, and cross-cultural engagement. Reflects the high-calibre thinking and international orientation that a global company like Unilever, operating across UAE's diverse trade landscape, values in its people.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" style="background: var(--card); padding-top: 0; padding-bottom: 80px;">
+  <div class="section-label">Academic Foundation</div>
+  <div class="section-title">Education</div>
+  <div style="padding-left: 28px; border-left: 2px solid var(--rule);">
+    <div class="tl-date">2021 – 2025</div>
+    <div class="tl-role">B.Tech, Computer Science &amp; Engineering</div>
+    <div class="tl-co">Indian Institute of Information Technology (IIIT) Kottayam</div>
+    <div style="margin-top: 12px;">
+      <div style="font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.06em; line-height: 1.9;">
+        Software Engineering &nbsp;·&nbsp; Databases &nbsp;·&nbsp; Computer Networks &nbsp;·&nbsp; Machine Learning &nbsp;·&nbsp; Cloud Computing &nbsp;·&nbsp; Data Structures &nbsp;·&nbsp; Cybersecurity Fundamentals &nbsp;·&nbsp; Embedded Systems
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div>
+    <h2>Data Accuracy.<br><span>Execution Excellence.</span><br>Ready Now.</h2>
+    <p style="color:#9ca3af; font-size:0.85rem; margin-top:20px; line-height:1.6; max-width:380px;">
+      Dubai-based, Residency Visa, Driving License, immediate start. The Unilever CD Excellence Executive role — sell-out reporting, Perfect Store dashboards, distributor data accuracy, ad-hoc CD insights — is the same data management and analytical delivery work, applied to Unilever's UAE FMCG operations at scale.
+    </p>
+  </div>
+  <div class="contact-links">
+    <a class="c-link" href="mailto:georgevjr03@gmail.com">
+      <div>
+        <span class="c-label">Email</span>
+        <span class="c-val">georgevjr03@gmail.com</span>
+      </div>
+    </a>
+    <a class="c-link" href="tel:+971509382514">
+      <div>
+        <span class="c-label">Phone · WhatsApp</span>
+        <span class="c-val">+971 50 938 2514</span>
+      </div>
+    </a>
+    <a class="c-link" href="https://github.com/georgevjr03" target="_blank">
+      <div>
+        <span class="c-label">GitHub</span>
+        <span class="c-val">github.com/georgevjr03</span>
+      </div>
+    </a>
+    <a class="c-link" href="#">
+      <div>
+        <span class="c-label">Location &amp; Availability</span>
+        <span class="c-val">Dubai, UAE — Residency Visa — UAE Driving License — Immediate Start</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <p>George Varughese  ·  <span>CD Excellence Executive Application</span>  ·  Unilever UAE  ·  April 2026</p>
+</footer>
+</body>
+</html>
